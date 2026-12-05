@@ -9,6 +9,7 @@ Built with rust and ratatui, this tui uses nix-search-cli for a json search of n
 ### Screenshots/Demo/Examples
 
 ![firefox search example](https://crossroads.hackclub.com/uploads/3992e7d6f020bd7ff1ba692a863aaeb475f61fc0ac5d9c384af61571ad01e89f.png)
+![firefox search gif]()
 
 ## How to run?
 
