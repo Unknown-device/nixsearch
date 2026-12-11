@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tagged source
+        uses: actions/checkout@v4
+
+      - name: Create the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            Nixsearch is a TUI for searching nixpkgs.
+
+            Run it directly with Nix flakes:
+
+            ```
+            nix run github:Unknown-device/nixsearch
+            ```
+
+            Or install it permanently:
+
+            ```
+            nix profile install github:Unknown-device/nixsearch
+            ```
+
+            Manual builds are described in the [README](https://github.com/Unknown-device/nixsearch#how-to-run).

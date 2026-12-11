@@ -6,10 +6,26 @@ A tui wrapper for nix-search-cli used to search the nixpkgs for packages
 
 Built with rust and ratatui, this tui uses nix-search-cli for a json search of nixpkgs and parses it and finally displays it to the user. It is not async, but it is very minimal and as such quite fast and features color highlighting. Searches are served by search.nixos.org, so an internet connection is required.
 
-### Screenshots/Demo/Examples
+## Demo / Download & test
+
+There is no hosted web demo: nixsearch is a terminal application you run locally.
+Download and test it from the flake or a release:
+
+- **Flake (recommended):** [flake.nix](https://github.com/Unknown-device/nixsearch/blob/main/flake.nix)
+- **Releases:** [github.com/Unknown-device/nixsearch/releases](https://github.com/Unknown-device/nixsearch/releases)
+
+With flakes enabled, run it straight from GitHub:
+
+```
+nix run github:Unknown-device/nixsearch
+```
+
+See [How to run?](#how-to-run) for permanent installs and manual builds.
+
+### Preview
 
 ![firefox search example](https://crossroads.hackclub.com/uploads/3992e7d6f020bd7ff1ba692a863aaeb475f61fc0ac5d9c384af61571ad01e89f.png)
-![firefox search gif](https://github.com/Unknown-device/nixsearch/blob/main/demo.gif)
+![nixsearch demo](demo.gif)
 
 ## How to run?
 
