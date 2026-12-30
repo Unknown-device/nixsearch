@@ -9,20 +9,83 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    runs-on: ubuntu-latest
+  build-appimage:
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out the tagged source
         uses: actions/checkout@v4
 
-      - name: Create the GitHub release
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+
+      - name: Build release binary
+        run: cargo build --release --target x86_64-unknown-linux-gnu
+
+      - name: Build AppImage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          VERSION="${GITHUB_REF_NAME}"
+          ARCH=x86_64
+          APP=nixsearch
+          APPDIR="AppDir"
+
+          mkdir -p "${APPDIR}/usr/bin" "${APPDIR}/usr/share/icons/hicolor/scalable/apps"
+          cp "target/x86_64-unknown-linux-gnu/release/${APP}" "${APPDIR}/usr/bin/${APP}"
+          chmod +x "${APPDIR}/usr/bin/${APP}"
+
+          # Bundle nix-search-cli so the AppImage works on its own.
+          NIX_SEARCH_URL=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
+            https://api.github.com/repos/peterldowns/nix-search-cli/releases/latest \
+            | jq -r '.assets[] | select(.name == "nix-search-linux-amd64") | .browser_download_url')
+          curl -fsSL -o "${APPDIR}/usr/bin/nix-search" "${NIX_SEARCH_URL}"
+          chmod +x "${APPDIR}/usr/bin/nix-search"
+
+          cp assets/nixsearch.svg "${APPDIR}/usr/share/icons/hicolor/scalable/apps/${APP}.svg"
+          cp assets/nixsearch.svg "${APPDIR}/${APP}.svg"
+          cp assets/nixsearch.desktop "${APPDIR}/${APP}.desktop"
+
+          cat > "${APPDIR}/AppRun" <<'RUN'
+          #!/bin/sh
+          SELF=$(readlink -f "$0")
+          HERE=${SELF%/*}
+          export PATH="${HERE}/usr/bin:${PATH}"
+          exec "${HERE}/usr/bin/nixsearch" "$@"
+          RUN
+          chmod +x "${APPDIR}/AppRun"
+
+          curl -fsSL -o appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          ./appimagetool --appimage-extract-and-run "${APPDIR}" "${APP}-${VERSION}-${ARCH}.AppImage"
+
+      - name: Create GitHub release and upload AppImage
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+          files: |
+            nixsearch-*-x86_64.AppImage
           body: |
             Nixsearch is a TUI for searching nixpkgs.
 
-            Run it directly with Nix flakes:
+            ## AppImage (Linux x86_64)
+
+            Download the attached `nixsearch-*-x86_64.AppImage`, make it executable, and run it.
+            It bundles everything it needs, including `nix-search` (nix-search-cli). An internet connection is required to query search.nixos.org.
+
+            ```
+            chmod +x nixsearch-*-x86_64.AppImage
+            ./nixsearch-*-x86_64.AppImage
+            ```
+
+            If your system does not have FUSE, run it with `./nixsearch-*-x86_64.AppImage --appimage-extract-and-run`.
+
+            ## Nix (all supported systems)
+
+            Run it directly with Nix flakes (includes nix-search-cli):
 
             ```
             nix run github:Unknown-device/nixsearch

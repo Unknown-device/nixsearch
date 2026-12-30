@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=nixsearch
+Comment=Search nixpkgs packages from the terminal
+Exec=nixsearch
+Icon=nixsearch
+Terminal=true
+Categories=System;Utility;

@@ -11,8 +11,9 @@ Built with rust and ratatui, this tui uses nix-search-cli for a json search of n
 There is no hosted web demo: nixsearch is a terminal application you run locally.
 Download and test it from the flake or a release:
 
-- **Flake (recommended):** [flake.nix](https://github.com/Unknown-device/nixsearch/blob/main/flake.nix)
-- **Releases:** [github.com/Unknown-device/nixsearch/releases](https://github.com/Unknown-device/nixsearch/releases)
+- **AppImage (Linux x86_64, no Nix needed):** download the `.AppImage` from the [latest release](https://github.com/Unknown-device/nixsearch/releases/latest), then `chmod +x nixsearch-*.AppImage && ./nixsearch-*.AppImage`
+- **Flake (all supported systems):** [flake.nix](https://github.com/Unknown-device/nixsearch/blob/main/flake.nix)
+- **All releases:** [github.com/Unknown-device/nixsearch/releases](https://github.com/Unknown-device/nixsearch/releases)
 
 With flakes enabled, run it straight from GitHub:
 
@@ -51,6 +52,17 @@ nix shell github:Unknown-device/nixsearch
 
 Supported systems are x86_64-linux, aarch64-linux and aarch64-darwin.
 x86_64-darwin is currently unavailable because the pinned nixpkgs no longer supports it.
+
+### AppImage (Linux x86_64)
+
+Download the `.AppImage` from the [latest release](https://github.com/Unknown-device/nixsearch/releases/latest). It bundles `nix-search` (nix-search-cli), so no extra setup is needed beyond an internet connection:
+
+```
+chmod +x nixsearch-*-x86_64.AppImage
+./nixsearch-*-x86_64.AppImage
+```
+
+If FUSE is unavailable, run `./nixsearch-*-x86_64.AppImage --appimage-extract-and-run`.
 
 ### Manual
 

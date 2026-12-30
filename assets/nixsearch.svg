@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#1e293b"/>
+  <text x="64" y="58" font-size="44" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-weight="bold">nix</text>
+  <text x="64" y="96" font-size="22" text-anchor="middle" fill="#e2e8f0" font-family="monospace">search</text>
+</svg>
